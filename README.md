@@ -1,17 +1,31 @@
-# pikselcam
-# PikselKamera — Canlı Kamera Filtresi & ASCII Sanat Stüdyosu
+# PikselKamera — Live Camera Filters & ASCII Art Studio
 
-Web kamerası görüntüsünü, yüklenen fotoğrafları veya canlı animasyon sahnelerini hiçbir sunucuya veri göndermeden doğrudan tarayıcı içinde **Matrix ASCII**, **8-Bit Piksel Sanat**, **Termal Görüş** ve **Kenar Algılama** efektlerine dönüştüren tek dosyalık web uygulaması.
+A browser-based image-effects studio for webcam input, uploaded photos, and built-in animated scenes. Image processing runs locally in the browser using HTML5 Canvas.
 
-## Özellikler
-- **%100 İstemci Taraflı Görüntü İşleme:** Tüm piksel hesaplamaları HTML5 `<canvas>` ve saf JavaScript ile cihazınızda gerçekleşir; gizlilik dostudur.
-- **6 Canlı Görsel Efekt:** Matrix ASCII, Renkli ASCII, 8-Bit Piksel Sanat, Termal Kamera, Çizgi Roman (Sobel Kenar Algılama) ve Ayna modları.
-- **Çoklu Giriş Desteği:** Canlı web kamerası (`WebRTC`), cihazdan fotoğraf yükleme veya kamerasız testler için dahili canlı animasyon demosu.
-- **Anlık Çözünürlük Kontrolü & PNG Kayıt:** Karakter/piksel boyutunu canlı olarak değiştirebilir ve ekran görüntüsünü tek tuşla `.png` formatında indirebilirsiniz.
+**Live application:** [https://pikselcam-live.vercel.app](https://pikselcam-live.vercel.app)
 
-## GitHub Pages Üzerinde Yayınlama
-1. GitHub hesabınızda yeni bir **Public** repository (depo) oluşturun.
-2. İndirdiğiniz `piksel-kamera-studyo.html` dosyasını bu depoya yükleyin (ana sayfada doğrudan açılması için `index.html` olarak yeniden adlandırabilirsiniz).
-3. Depo ayarlarından **Settings > Pages** sekmesine gidin.
-4. **Source** kısmından `Deploy from a branch`, dal olarak `main` seçip **Save** butonuna tıklayın.
-5. Oluşturulan **HTTPS** bağlantısı üzerinden kamera izni vererek uygulamayı canlı kullanabilirsiniz.
+## Features
+
+- Matrix ASCII and colored ASCII effects.
+- 8-bit pixel art.
+- Thermal camera visualization.
+- Comic-book edge detection.
+- Mirror mode.
+- Webcam input via WebRTC, image upload, and built-in demo scenes.
+- Export processed images as PNG.
+
+## Privacy
+
+Image processing is performed client-side in the browser. The app does not need to upload camera frames to a server for its visual effects. Browser camera permission is required to use webcam input.
+
+## Run locally
+
+Open `index.html` in a modern browser. Use HTTPS or localhost for webcam access.
+
+## Technology
+
+HTML5 · Canvas · JavaScript · WebRTC
+
+## License
+
+See [LICENSE](LICENSE).
