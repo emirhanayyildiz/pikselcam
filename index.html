@@ -299,6 +299,7 @@
         let currentMode = "matrix";
         let sourceType = "none"; // "camera", "image", "demo"
         let cameraStream = null;
+        let cameraRequestId = 0;
         let uploadedImg = null;
         let animId = null;
         let lastFrameTime = performance.now();
@@ -317,6 +318,7 @@
         }
 
         function stopCamera() {
+            cameraRequestId += 1;
             if (cameraStream) {
                 cameraStream.getTracks().forEach(track => track.stop());
                 cameraStream = null;
@@ -332,11 +334,16 @@
                 return;
             }
             stopCamera();
+            const requestId = cameraRequestId;
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({
                     video: { width: { ideal: 800 }, height: { ideal: 600 }, facingMode: "user" },
                     audio: false
                 });
+                if (requestId !== cameraRequestId) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
                 cameraStream = stream;
                 video.srcObject = stream;
                 await video.play();
