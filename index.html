@@ -298,6 +298,7 @@
 
         let currentMode = "matrix";
         let sourceType = "none"; // "camera", "image", "demo"
+        let cameraStream = null;
         let uploadedImg = null;
         let animId = null;
         let lastFrameTime = performance.now();
@@ -315,12 +316,28 @@
             resolutionInfo.textContent = `Çözünürlük: ${width} × ${height} px`;
         }
 
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            video.pause();
+            video.srcObject = null;
+            if (sourceType === "camera") sourceType = "none";
+        }
+
         async function startCamera() {
+            if (!navigator.mediaDevices?.getUserMedia) {
+                alert("Bu tarayıcı kamera erişimini desteklemiyor. HTTPS veya localhost üzerinden açmayı deneyin.");
+                return;
+            }
+            stopCamera();
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({
                     video: { width: { ideal: 800 }, height: { ideal: 600 }, facingMode: "user" },
                     audio: false
                 });
+                cameraStream = stream;
                 video.srcObject = stream;
                 await video.play();
                 sourceType = "camera";
@@ -332,6 +349,7 @@
         }
 
         function startDemo() {
+            stopCamera();
             sourceType = "demo";
             setActiveStage(720, 480);
             if (!animId) renderLoop();
@@ -340,6 +358,7 @@
         imageUpload.addEventListener("change", (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            stopCamera();
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -513,6 +532,7 @@
 
         startCamBtn.addEventListener("click", startCamera);
         demoModeBtn.addEventListener("click", startDemo);
+        window.addEventListener("pagehide", stopCamera);
 
         snapBtn.addEventListener("click", () => {
             if (sourceType === "none") {
